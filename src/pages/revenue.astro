@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const months = [
+  { month: 'Jan', revenue: 9600, expenses: 3200, profit: 6400 },
+  { month: 'Feb', revenue: 18200, expenses: 5100, profit: 13100 },
+  { month: 'Mar', revenue: 21300, expenses: 6800, profit: 14500 },
+  { month: 'Apr', revenue: 14800, expenses: 4200, profit: 10600 },
+  { month: 'May', revenue: 17500, expenses: 5500, profit: 12000 },
+  { month: 'Jun', revenue: 12900, expenses: 3900, profit: 9000 },
+  { month: 'Jul', revenue: 15400, expenses: 4600, profit: 10800 },
+  { month: 'Aug', revenue: 19800, expenses: 5900, profit: 13900 },
+  { month: 'Sep', revenue: 16200, expenses: 4800, profit: 11400 },
+  { month: 'Oct', revenue: 8200, expenses: 2800, profit: 5400 },
+  { month: 'Nov', revenue: 11400, expenses: 3600, profit: 7800 },
+  { month: 'Dec', revenue: 15800, expenses: 4900, profit: 10900 },
+];
+---
+
+<BaseLayout title="Revenue">
+  <div class="page-stats">
+    <div class="card stat-pill">
+      <span class="pill-label">Total Revenue</span>
+      <span class="pill-value accent">R181,100</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Total Expenses</span>
+      <span class="pill-value danger">R55,300</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Net Profit</span>
+      <span class="pill-value success">R125,800</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Profit Margin</span>
+      <span class="pill-value">69%</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="card-title">Monthly Breakdown</span>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Revenue</th>
+          <th>Expenses</th>
+          <th>Net Profit</th>
+          <th>Margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        {months.map(m => (
+          <tr>
+            <td class="name-cell">{m.month}</td>
+            <td class="accent-cell">R{m.revenue.toLocaleString()}</td>
+            <td class="danger-cell">R{m.expenses.toLocaleString()}</td>
+            <td class="success-cell">R{m.profit.toLocaleString()}</td>
+            <td class="muted-cell">{Math.round((m.profit / m.revenue) * 100)}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+  .pill-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+  .pill-value.accent { color: var(--accent); }
+  .pill-value.success { color: var(--success); }
+  .pill-value.danger { color: var(--danger); }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg-hover); }
+  .name-cell { color: var(--text-primary); font-weight: 500; }
+  .muted-cell { color: var(--text-secondary); }
+  .accent-cell { color: var(--accent); font-weight: 500; }
+  .success-cell { color: var(--success); font-weight: 500; }
+  .danger-cell { color: var(--danger); }
+  @media (max-width: 768px) { .page-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

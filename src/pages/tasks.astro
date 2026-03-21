@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const tasks = [
+  { task: 'Homepage mockup', project: 'CT Coffee Co', priority: 'High', status: 'Completed', due: '18 Mar 2025' },
+  { task: 'SEO keyword research', project: 'Waze SA', priority: 'Medium', status: 'In Progress', due: '22 Mar 2025' },
+  { task: 'Mobile responsive fixes', project: 'Pomelli Restaurant', priority: 'High', status: 'In Progress', due: '25 Mar 2025' },
+  { task: 'Product image upload', project: 'Surf Shop SA', priority: 'Low', status: 'Not Started', due: '01 Apr 2025' },
+  { task: 'Payment gateway integration', project: 'Surf Shop SA', priority: 'High', status: 'In Progress', due: '28 Mar 2025' },
+  { task: 'Client feedback review', project: 'Greenfield Realty', priority: 'Medium', status: 'In Progress', due: '20 Mar 2025' },
+  { task: 'Booking system backend', project: 'MedConsult', priority: 'High', status: 'Not Started', due: '15 Apr 2025' },
+  { task: 'Logo design revisions', project: 'CT Coffee Co', priority: 'Low', status: 'Completed', due: '15 Mar 2025' },
+  { task: 'Dashboard charts integration', project: 'Cartrack', priority: 'High', status: 'In Review', due: '22 Mar 2025' },
+  { task: 'Content copywriting', project: 'Pomelli Restaurant', priority: 'Medium', status: 'Not Started', due: '05 Apr 2025' },
+  { task: 'SSL certificate setup', project: 'TechFix IT', priority: 'High', status: 'Completed', due: '10 Mar 2025' },
+  { task: 'Analytics tracking setup', project: 'FNB Cape Town', priority: 'Medium', status: 'Completed', due: '12 Mar 2025' },
+];
+---
+
+<BaseLayout title="Tasks">
+  <div class="page-stats">
+    <div class="card stat-pill">
+      <span class="pill-label">Total Tasks</span>
+      <span class="pill-value">133</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Completed</span>
+      <span class="pill-value success">94</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">In Progress</span>
+      <span class="pill-value accent">23</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Overdue</span>
+      <span class="pill-value danger">4</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-header">
+      <span class="card-title">All Tasks</span>
+      <button class="add-btn">+ Add Task</button>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Project</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tasks.map(t => (
+          <tr>
+            <td class="name-cell">{t.task}</td>
+            <td class="muted-cell">{t.project}</td>
+            <td><span class={`badge priority-${t.priority.toLowerCase()}`}>{t.priority}</span></td>
+            <td><span class={`badge ${t.status.toLowerCase().replace(' ', '-')}`}>{t.status}</span></td>
+            <td class="muted-cell">{t.due}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+  .pill-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+  .pill-value.accent { color: var(--accent); }
+  .pill-value.success { color: var(--success); }
+  .pill-value.danger { color: var(--danger); }
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .add-btn { padding: 7px 14px; background: var(--accent-dim); border: 1px solid var(--border-accent); border-radius: var(--radius-sm); color: var(--accent); font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+  .add-btn:hover { background: var(--accent); color: #0a0a0f; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg-hover); }
+  .name-cell { color: var(--text-primary); font-weight: 500; }
+  .muted-cell { color: var(--text-secondary); }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
+  .badge.completed { background: rgba(78,245,160,0.1); color: var(--success); }
+  .badge.in-progress { background: rgba(212,245,78,0.1); color: var(--accent); }
+  .badge.in-review { background: rgba(78,184,245,0.1); color: var(--info); }
+  .badge.not-started { background: rgba(255,255,255,0.05); color: var(--text-muted); }
+  .badge.priority-high { background: rgba(245,78,78,0.1); color: var(--danger); }
+  .badge.priority-medium { background: rgba(245,201,78,0.1); color: var(--warning); }
+  .badge.priority-low { background: rgba(78,184,245,0.1); color: var(--info); }
+  @media (max-width: 768px) { .page-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

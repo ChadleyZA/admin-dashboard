@@ -1,0 +1,111 @@
+<div class="card projects-card">
+  <div class="card-header">
+    <span class="card-title">Projects</span>
+    <span class="total-badge">10 total</span>
+  </div>
+  <table class="projects-table">
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Project</th>
+        <th>Status</th>
+        <th>Due</th>
+        <th>Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      {[
+        { client: 'Pomelli Restaurant', project: 'Website Redesign', status: 'In Progress', due: 'Apr 2025', value: 'R12,000' },
+        { client: 'FNB Cape Town', project: 'Landing Page', status: 'Completed', due: 'Mar 2025', value: 'R8,500' },
+        { client: 'Waze SA', project: 'SEO Campaign', status: 'In Progress', due: 'May 2025', value: 'R6,200' },
+        { client: 'Cartrack', project: 'Dashboard UI', status: 'In Review', due: 'Apr 2025', value: 'R15,000' },
+        { client: 'Local Eats', project: 'E-commerce Site', status: 'Completed', due: 'Feb 2025', value: 'R9,800' },
+        { client: 'CT Coffee Co', project: 'Brand & Website', status: 'In Progress', due: 'Jun 2025', value: 'R18,500' },
+        { client: 'Greenfield Realty', project: 'Property Listings', status: 'In Review', due: 'Apr 2025', value: 'R22,000' },
+        { client: 'TechFix IT', project: 'Support Portal', status: 'Completed', due: 'Jan 2025', value: 'R7,400' },
+        { client: 'Surf Shop SA', project: 'Online Store', status: 'In Progress', due: 'May 2025', value: 'R13,600' },
+        { client: 'MedConsult', project: 'Booking System', status: 'Planning', due: 'Jul 2025', value: 'R28,000' },
+      ].map(row => (
+        <tr>
+          <td class="client-name">{row.client}</td>
+          <td class="project-name">{row.project}</td>
+          <td><span class={`status-badge ${row.status.toLowerCase().replace(' ', '-')}`}>{row.status}</span></td>
+          <td class="due-date">{row.due}</td>
+          <td class="value">{row.value}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .projects-card { overflow: hidden; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .total-badge {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg-base);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .projects-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0 12px 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s ease;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--bg-hover); }
+
+ tbody td {
+    padding: 11px 12px 11px 0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    .due-date { display: none; }
+    .project-name { display: none; }
+    tbody td { font-size: 12px; padding: 9px 8px 9px 0; }
+  }
+
+  .client-name { color: var(--text-primary); font-weight: 500; }
+  .project-name { color: var(--text-secondary); }
+  .due-date { color: var(--text-muted); font-size: 12px; }
+  .value { color: var(--accent); font-weight: 500; }
+
+  .status-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .status-badge.completed { background: rgba(78,245,160,0.1); color: var(--success); }
+  .status-badge.in-progress { background: rgba(212,245,78,0.1); color: var(--accent); }
+  .status-badge.in-review { background: rgba(78,184,245,0.1); color: var(--info); }
+  .status-badge.planning { background: rgba(245,201,78,0.1); color: var(--warning); }
+</style>

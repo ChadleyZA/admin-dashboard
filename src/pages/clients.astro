@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const clients = [
+  { name: 'Pomelli Restaurant', status: 'Active', since: 'Jan 2024', value: 'R32,000', projects: 2, contact: 'Marco Rossi' },
+  { name: 'FNB Cape Town', status: 'Active', since: 'Mar 2024', value: 'R18,500', projects: 1, contact: 'Sarah Botha' },
+  { name: 'Cartrack', status: 'Active', since: 'Jun 2024', value: 'R41,200', projects: 3, contact: 'James Nkosi' },
+  { name: 'Local Eats', status: 'Inactive', since: 'Aug 2023', value: 'R9,800', projects: 1, contact: 'Amy Davids' },
+  { name: 'Greenfield Realty', status: 'Active', since: 'Nov 2024', value: 'R22,000', projects: 1, contact: 'Peter Greeff' },
+  { name: 'TechFix IT', status: 'Active', since: 'Feb 2024', value: 'R14,800', projects: 1, contact: 'Lindi Mokoena' },
+  { name: 'Surf Shop SA', status: 'Active', since: 'Jan 2025', value: 'R13,600', projects: 1, contact: 'Dylan Muller' },
+  { name: 'MedConsult', status: 'Active', since: 'Mar 2025', value: 'R28,000', projects: 1, contact: 'Dr. Priya Nair' },
+];
+---
+
+<BaseLayout title="Clients">
+  <div class="page-stats">
+    <div class="card stat-pill">
+      <span class="pill-label">Total Clients</span>
+      <span class="pill-value">18</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Active</span>
+      <span class="pill-value success">16</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Inactive</span>
+      <span class="pill-value muted">2</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Lifetime Value</span>
+      <span class="pill-value accent">R181,900</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-header">
+      <span class="card-title">All Clients</span>
+      <button class="add-btn">+ Add Client</button>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Since</th>
+          <th>Projects</th>
+          <th>Lifetime Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {clients.map(c => (
+          <tr>
+            <td class="name-cell">{c.name}</td>
+            <td class="muted-cell">{c.contact}</td>
+            <td>
+              <span class={`badge ${c.status.toLowerCase()}`}>{c.status}</span>
+            </td>
+            <td class="muted-cell">{c.since}</td>
+            <td class="muted-cell">{c.projects}</td>
+            <td class="accent-cell">{c.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+  .pill-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+  .pill-value.accent { color: var(--accent); }
+  .pill-value.success { color: var(--success); }
+  .pill-value.muted { color: var(--text-muted); }
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .add-btn { padding: 7px 14px; background: var(--accent-dim); border: 1px solid var(--border-accent); border-radius: var(--radius-sm); color: var(--accent); font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+  .add-btn:hover { background: var(--accent); color: #0a0a0f; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg-hover); }
+  .name-cell { color: var(--text-primary); font-weight: 500; }
+  .muted-cell { color: var(--text-secondary); }
+  .accent-cell { color: var(--accent); font-weight: 500; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
+  .badge.active { background: rgba(78,245,160,0.1); color: var(--success); }
+  .badge.inactive { background: rgba(245,78,78,0.1); color: var(--danger); }
+  @media (max-width: 768px) { .page-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

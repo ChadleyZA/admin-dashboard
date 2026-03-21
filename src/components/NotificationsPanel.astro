@@ -1,0 +1,177 @@
+<div class="notif-overlay" id="notifOverlay"></div>
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <span class="notif-title">Notifications</span>
+    <div class="notif-header-right">
+      <span class="notif-count">3 unread</span>
+      <button class="notif-close" id="notifClose">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="notif-list">
+    {[
+      { icon: '✅', text: 'Invoice #1042 paid by FNB Cape Town', sub: 'R8,500 received', time: '2h ago', unread: true },
+      { icon: '⭐', text: 'Cartrack left a 5-star review', sub: 'Dashboard UI project', time: '4h ago', unread: true },
+      { icon: '📩', text: 'New lead — MedConsult', sub: 'Via contact form', time: '6h ago', unread: true },
+      { icon: '📁', text: 'CT Coffee Co project kicked off', sub: 'Brand & Website', time: '1d ago', unread: false },
+      { icon: '✏️', text: 'Task marked complete', sub: 'Homepage mockup', time: '1d ago', unread: false },
+      { icon: '🔔', text: 'Greenfield Realty revision request', sub: 'Property Listings', time: '2d ago', unread: false },
+      { icon: '💬', text: 'New message — Surf Shop SA', sub: 'Re: Online Store', time: '2d ago', unread: false },
+      { icon: '📅', text: 'Discovery call scheduled', sub: 'MedConsult — 24 Mar', time: '3d ago', unread: false },
+    ].map(item => (
+      <div class={`notif-item ${item.unread ? 'unread' : ''}`}>
+        <span class="notif-icon">{item.icon}</span>
+        <div class="notif-body">
+          <span class="notif-text">{item.text}</span>
+          <span class="notif-sub">{item.sub}</span>
+          <span class="notif-time">{item.time}</span>
+        </div>
+        {item.unread && <span class="unread-dot"></span>}
+      </div>
+    ))}
+  </div>
+
+  <div class="notif-footer">
+    <button class="mark-all-read" id="markAllRead">Mark all as read</button>
+  </div>
+</div>
+
+<script is:inline>
+  var panel = document.getElementById('notifPanel');
+  var overlay = document.getElementById('notifOverlay');
+  var closeBtn = document.getElementById('notifClose');
+  var markAllBtn = document.getElementById('markAllRead');
+  var bellBtn = document.getElementById('bellBtn');
+
+  function openPanel() {
+    panel.classList.add('open');
+    overlay.classList.add('open');
+  }
+
+  function closePanel() {
+    panel.classList.remove('open');
+    overlay.classList.remove('open');
+  }
+
+  if (bellBtn) bellBtn.addEventListener('click', openPanel);
+  if (closeBtn) closeBtn.addEventListener('click', closePanel);
+  if (overlay) overlay.addEventListener('click', closePanel);
+
+  if (markAllBtn) {
+    markAllBtn.addEventListener('click', function() {
+      document.querySelectorAll('.notif-item.unread').forEach(function(item) {
+        item.classList.remove('unread');
+      });
+      document.querySelectorAll('.unread-dot').forEach(function(dot) {
+        dot.style.display = 'none';
+      });
+      var countEl = document.querySelector('.notif-count');
+      if (countEl) countEl.textContent = '0 unread';
+      var notifDot = document.querySelector('.notif-dot');
+      if (notifDot) notifDot.style.display = 'none';
+    });
+  }
+</script>
+
+<style>
+  .notif-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .notif-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .notif-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 360px;
+    height: 100vh;
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border);
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .notif-panel.open {
+    transform: translateX(0);
+  }
+
+  .notif-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notif-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .notif-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .notif-count {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--border-accent);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .notif-close {
+    width: 28px;
+    height: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .notif-close:hover {
+    border-color: var(--border-accent);
+    color: var(--accent);
+  }
+
+  .notif-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  .notif-list::-webkit-scrollbar { width: 3px; }
+  .notif-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    border

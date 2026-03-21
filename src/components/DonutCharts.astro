@@ -1,0 +1,222 @@
+<div class="donut-stack">
+  <div class="card donut-card">
+    <span class="card-title">Traffic Sources</span>
+    <div class="donut-wrap">
+      <canvas id="trafficDonut" width="160" height="160"></canvas>
+      <div class="donut-center">
+        <span class="donut-total">100%</span>
+        <span class="donut-sub">Sources</span>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#d4f54e"></span>
+        <span class="legend-label">Organic</span>
+        <span class="legend-value">38%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#4eb8f5"></span>
+        <span class="legend-label">Direct</span>
+        <span class="legend-value">22%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#4ef5a0"></span>
+        <span class="legend-label">Referral</span>
+        <span class="legend-value">18%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#f5c94e"></span>
+        <span class="legend-label">Social</span>
+        <span class="legend-value">14%</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#f54e4e"></span>
+        <span class="legend-label">Email</span>
+        <span class="legend-value">8%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card donut-card">
+    <span class="card-title">Tasks Overview</span>
+    <div class="donut-wrap">
+      <canvas id="tasksDonut" width="160" height="160"></canvas>
+      <div class="donut-center">
+        <span class="donut-total">133</span>
+        <span class="donut-sub">Total</span>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#4ef5a0"></span>
+        <span class="legend-label">Completed</span>
+        <span class="legend-value">94</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#d4f54e"></span>
+        <span class="legend-label">In Progress</span>
+        <span class="legend-value">23</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#4eb8f5"></span>
+        <span class="legend-label">Not Started</span>
+        <span class="legend-value">12</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background:#f54e4e"></span>
+        <span class="legend-label">Overdue</span>
+        <span class="legend-value">4</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  function initDonuts() {
+    if (typeof Chart === 'undefined') {
+      setTimeout(initDonuts, 100);
+      return;
+    }
+
+    var trafficCanvas = document.getElementById('trafficDonut');
+    var tasksCanvas = document.getElementById('tasksDonut');
+
+    if (!trafficCanvas || !tasksCanvas) {
+      setTimeout(initDonuts, 100);
+      return;
+    }
+
+    new Chart(trafficCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [38, 22, 18, 14, 8],
+          backgroundColor: ['#d4f54e', '#4eb8f5', '#4ef5a0', '#f5c94e', '#f54e4e'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        cutout: '72%',
+        responsive: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false }
+        }
+      }
+    });
+
+    new Chart(tasksCanvas.getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data: [94, 23, 12, 4],
+          backgroundColor: ['#4ef5a0', '#d4f54e', '#4eb8f5', '#f54e4e'],
+          borderWidth: 0,
+          hoverOffset: 4
+        }]
+      },
+      options: {
+        cutout: '72%',
+        responsive: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { enabled: false }
+        }
+      }
+    });
+  }
+
+  initDonuts();
+</script>
+
+<style>
+  .donut-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .donut-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .donut-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 160px;
+  }
+
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .donut-total {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .donut-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .legend-label {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .legend-value {
+    font-size: 12px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1024px) {
+    .donut-stack {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .donut-card {
+      flex: 1;
+      min-width: 240px;
+    }
+  }
+</style>

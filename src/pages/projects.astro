@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = [
+  { client: 'Pomelli Restaurant', project: 'Website Redesign', status: 'In Progress', due: 'Apr 2025', value: 'R12,000', progress: 65 },
+  { client: 'FNB Cape Town', project: 'Landing Page', status: 'Completed', due: 'Mar 2025', value: 'R8,500', progress: 100 },
+  { client: 'Waze SA', project: 'SEO Campaign', status: 'In Progress', due: 'May 2025', value: 'R6,200', progress: 40 },
+  { client: 'Cartrack', project: 'Dashboard UI', status: 'In Review', due: 'Apr 2025', value: 'R15,000', progress: 90 },
+  { client: 'Local Eats', project: 'E-commerce Site', status: 'Completed', due: 'Feb 2025', value: 'R9,800', progress: 100 },
+  { client: 'CT Coffee Co', project: 'Brand & Website', status: 'In Progress', due: 'Jun 2025', value: 'R18,500', progress: 25 },
+  { client: 'Greenfield Realty', project: 'Property Listings', status: 'In Review', due: 'Apr 2025', value: 'R22,000', progress: 85 },
+  { client: 'TechFix IT', project: 'Support Portal', status: 'Completed', due: 'Jan 2025', value: 'R7,400', progress: 100 },
+  { client: 'Surf Shop SA', project: 'Online Store', status: 'In Progress', due: 'May 2025', value: 'R13,600', progress: 50 },
+  { client: 'MedConsult', project: 'Booking System', status: 'Planning', due: 'Jul 2025', value: 'R28,000', progress: 10 },
+];
+---
+
+<BaseLayout title="Projects">
+  <div class="page-stats">
+    <div class="card stat-pill">
+      <span class="pill-label">Total Projects</span>
+      <span class="pill-value">34</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">In Progress</span>
+      <span class="pill-value accent">7</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">In Review</span>
+      <span class="pill-value info">2</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Completed</span>
+      <span class="pill-value success">3</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-header">
+      <span class="card-title">All Projects</span>
+      <button class="add-btn">+ New Project</button>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Project</th>
+          <th>Progress</th>
+          <th>Status</th>
+          <th>Due</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        {projects.map(p => (
+          <tr>
+            <td class="name-cell">{p.client}</td>
+            <td class="muted-cell">{p.project}</td>
+            <td class="progress-cell">
+              <div class="progress-bar">
+                <div class="progress-fill" style={`width: ${p.progress}%`}></div>
+              </div>
+              <span class="progress-label">{p.progress}%</span>
+            </td>
+            <td><span class={`badge ${p.status.toLowerCase().replace(' ', '-')}`}>{p.status}</span></td>
+            <td class="muted-cell">{p.due}</td>
+            <td class="accent-cell">{p.value}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+  .pill-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+  .pill-value.accent { color: var(--accent); }
+  .pill-value.success { color: var(--success); }
+  .pill-value.info { color: var(--info); }
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .add-btn { padding: 7px 14px; background: var(--accent-dim); border: 1px solid var(--border-accent); border-radius: var(--radius-sm); color: var(--accent); font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+  .add-btn:hover { background: var(--accent); color: #0a0a0f; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg-hover); }
+  .name-cell { color: var(--text-primary); font-weight: 500; }
+  .muted-cell { color: var(--text-secondary); }
+  .accent-cell { color: var(--accent); font-weight: 500; }
+  .progress-cell { display: flex; align-items: center; gap: 8px; }
+  .progress-bar { flex: 1; height: 4px; background: var(--bg-hover); border-radius: 4px; overflow: hidden; max-width: 100px; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  .progress-label { font-size: 11px; color: var(--text-muted); width: 30px; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
+  .badge.completed { background: rgba(78,245,160,0.1); color: var(--success); }
+  .badge.in-progress { background: rgba(212,245,78,0.1); color: var(--accent); }
+  .badge.in-review { background: rgba(78,184,245,0.1); color: var(--info); }
+  .badge.planning { background: rgba(245,201,78,0.1); color: var(--warning); }
+  @media (max-width: 768px) { .page-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

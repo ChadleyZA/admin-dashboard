@@ -1,0 +1,158 @@
+<div class="card revenue-chart-card">
+  <div class="card-header">
+    <span class="card-title">Revenue Overview</span>
+    <div class="chart-tabs">
+      <button class="chart-tab active" id="tab-revenue">Revenue</button>
+      <button class="chart-tab" id="tab-traffic">Traffic</button>
+    </div>
+  </div>
+  <div class="chart-container">
+    <canvas id="revenueChart"></canvas>
+  </div>
+</div>
+
+<script is:inline>
+  const revenueData = [9600, 18200, 21300, 14800, 17500, 12900, 15400, 19800, 16200, 8200, 11400, 15800];
+  const trafficData = [1750, 2840, 3200, 2100, 2650, 1980, 2310, 3050, 2780, 1240, 1890, 2100];
+  const labels = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const gridColor = 'rgba(255,255,255,0.04)';
+  const textColor = '#8888a0';
+  let currentChart = null;
+
+  function buildChart(data, label, color) {
+    const canvas = document.getElementById('revenueChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (currentChart) currentChart.destroy();
+    currentChart = new window.Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: label,
+          data: data,
+          backgroundColor: 'rgba(212,245,78,0.2)',
+          borderColor: color,
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#16161f',
+            borderColor: 'rgba(212,245,78,0.2)',
+            borderWidth: 1,
+            titleColor: '#f0f0f5',
+            bodyColor: '#d4f54e',
+            padding: 10,
+            callbacks: {
+              label: function(ctx) {
+                return label === 'Revenue' ? 'R' + ctx.raw.toLocaleString() : ctx.raw.toLocaleString() + ' visits';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: gridColor },
+            ticks: { color: textColor, font: { family: 'DM Mono', size: 11 } }
+          },
+          y: {
+            grid: { color: gridColor },
+            ticks: {
+              color: textColor,
+              font: { family: 'DM Mono', size: 11 },
+              callback: function(v) {
+                return label === 'Revenue' ? 'R' + (v / 1000).toFixed(0) + 'k' : v;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function init() {
+    if (typeof window.Chart === 'undefined') {
+      setTimeout(init, 100);
+      return;
+    }
+    buildChart(revenueData, 'Revenue', '#d4f54e');
+
+    var tabRevenue = document.getElementById('tab-revenue');
+    var tabTraffic = document.getElementById('tab-traffic');
+    var tabs = document.querySelectorAll('.chart-tab');
+
+    if (tabRevenue) {
+      tabRevenue.addEventListener('click', function() {
+        tabs.forEach(function(b) { b.classList.remove('active'); });
+        tabRevenue.classList.add('active');
+        buildChart(revenueData, 'Revenue', '#d4f54e');
+      });
+    }
+
+    if (tabTraffic) {
+      tabTraffic.addEventListener('click', function() {
+        tabs.forEach(function(b) { b.classList.remove('active'); });
+        tabTraffic.classList.add('active');
+        buildChart(trafficData, 'Traffic', '#4eb8f5');
+      });
+    }
+  }
+
+  init();
+</script>
+
+<style>
+ .revenue-chart-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+ .chart-container {
+    position: relative;
+    height: 260px;
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .chart-container { height: 200px; }
+  }
+
+  .chart-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-base);
+    padding: 3px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .chart-tab {
+    padding: 4px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chart-tab.active {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+</style>

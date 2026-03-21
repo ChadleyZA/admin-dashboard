@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const invoices = [
+  { id: '#1042', client: 'FNB Cape Town', amount: 'R8,500', status: 'Paid', date: '15 Mar 2025', due: '15 Mar 2025' },
+  { id: '#1041', client: 'Cartrack', amount: 'R15,000', status: 'Paid', date: '10 Mar 2025', due: '10 Mar 2025' },
+  { id: '#1040', client: 'Greenfield Realty', amount: 'R22,000', status: 'Pending', date: '18 Mar 2025', due: '01 Apr 2025' },
+  { id: '#1039', client: 'Surf Shop SA', amount: 'R6,800', status: 'Pending', date: '20 Mar 2025', due: '03 Apr 2025' },
+  { id: '#1038', client: 'MedConsult', amount: 'R14,000', status: 'Overdue', date: '01 Mar 2025', due: '15 Mar 2025' },
+  { id: '#1037', client: 'CT Coffee Co', amount: 'R9,250', status: 'Paid', date: '05 Mar 2025', due: '05 Mar 2025' },
+  { id: '#1036', client: 'Pomelli Restaurant', amount: 'R6,000', status: 'Pending', date: '22 Mar 2025', due: '05 Apr 2025' },
+  { id: '#1035', client: 'TechFix IT', amount: 'R3,700', status: 'Paid', date: '28 Feb 2025', due: '28 Feb 2025' },
+];
+---
+
+<BaseLayout title="Invoices">
+  <div class="page-stats">
+    <div class="card stat-pill">
+      <span class="pill-label">Total Invoiced</span>
+      <span class="pill-value accent">R85,250</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Paid</span>
+      <span class="pill-value success">R33,200</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Pending</span>
+      <span class="pill-value warning">R38,050</span>
+    </div>
+    <div class="card stat-pill">
+      <span class="pill-label">Overdue</span>
+      <span class="pill-value danger">R14,000</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-header">
+      <span class="card-title">All Invoices</span>
+      <button class="add-btn">+ New Invoice</button>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Client</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Issued</th>
+          <th>Due</th>
+        </tr>
+      </thead>
+      <tbody>
+        {invoices.map(i => (
+          <tr>
+            <td class="id-cell">{i.id}</td>
+            <td class="name-cell">{i.client}</td>
+            <td class="accent-cell">{i.amount}</td>
+            <td><span class={`badge ${i.status.toLowerCase()}`}>{i.status}</span></td>
+            <td class="muted-cell">{i.date}</td>
+            <td class="muted-cell">{i.due}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-pill { display: flex; flex-direction: column; gap: 4px; }
+  .pill-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .pill-value { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--text-primary); }
+  .pill-value.accent { color: var(--accent); }
+  .pill-value.success { color: var(--success); }
+  .pill-value.warning { color: var(--warning); }
+  .pill-value.danger { color: var(--danger); }
+  .table-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .add-btn { padding: 7px 14px; background: var(--accent-dim); border: 1px solid var(--border-accent); border-radius: var(--radius-sm); color: var(--accent); font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+  .add-btn:hover { background: var(--accent); color: #0a0a0f; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { text-align: left; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 12px 10px 0; border-bottom: 1px solid var(--border); }
+  .data-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--bg-hover); }
+  .id-cell { color: var(--text-muted); font-size: 12px; }
+  .name-cell { color: var(--text-primary); font-weight: 500; }
+  .muted-cell { color: var(--text-secondary); }
+  .accent-cell { color: var(--accent); font-weight: 500; }
+  .badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; font-weight: 500; }
+  .badge.paid { background: rgba(78,245,160,0.1); color: var(--success); }
+  .badge.pending { background: rgba(245,201,78,0.1); color: var(--warning); }
+  .badge.overdue { background: rgba(245,78,78,0.1); color: var(--danger); }
+  @media (max-width: 768px) { .page-stats { grid-template-columns: repeat(2, 1fr); } }
+</style>

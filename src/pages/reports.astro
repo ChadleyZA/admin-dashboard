@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Reports">
+  <div class="reports-grid">
+    <div class="card report-card">
+      <span class="card-title">Revenue Report</span>
+      <div class="report-value accent">R124,500</div>
+      <div class="report-sub">Total revenue this year</div>
+      <div class="report-change up">▲ 12% vs last year</div>
+      <button class="report-btn">Download PDF</button>
+    </div>
+
+    <div class="card report-card">
+      <span class="card-title">Client Report</span>
+      <div class="report-value">18</div>
+      <div class="report-sub">Active clients this year</div>
+      <div class="report-change up">▲ 3 new this quarter</div>
+      <button class="report-btn">Download PDF</button>
+    </div>
+
+    <div class="card report-card">
+      <span class="card-title">Project Report</span>
+      <div class="report-value success">34</div>
+      <div class="report-sub">Projects completed</div>
+      <div class="report-change up">▲ 5 this month</div>
+      <button class="report-btn">Download PDF</button>
+    </div>
+
+    <div class="card report-card">
+      <span class="card-title">Task Report</span>
+      <div class="report-value accent">94</div>
+      <div class="report-sub">Tasks completed</div>
+      <div class="report-change up">▲ 11 this week</div>
+      <button class="report-btn">Download PDF</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="card-title">Top Performing Services</span>
+    <div class="services-list">
+      {[
+        { name: 'Website Design', revenue: 'R48,200', projects: 14, bar: 85 },
+        { name: 'SEO & Marketing', revenue: 'R31,100', projects: 11, bar: 60 },
+        { name: 'E-commerce', revenue: 'R28,500', projects: 8, bar: 55 },
+        { name: 'Maintenance', revenue: 'R10,800', projects: 9, bar: 25 },
+        { name: 'Consulting', revenue: 'R5,900', projects: 6, bar: 15 },
+      ].map(s => (
+        <div class="service-row">
+          <span class="service-name">{s.name}</span>
+          <div class="service-bar-wrap">
+            <div class="service-bar">
+              <div class="service-fill" style={`width: ${s.bar}%`}></div>
+            </div>
+          </div>
+          <span class="service-projects">{s.projects} projects</span>
+          <span class="service-revenue">{s.revenue}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .reports-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .report-card { display: flex; flex-direction: column; gap: 8px; }
+  .report-value { font-family: var(--font-display); font-size: 32px; font-weight: 700; color: var(--text-primary); }
+  .report-value.accent { color: var(--accent); }
+  .report-value.success { color: var(--success); }
+  .report-sub { font-size: 12px; color: var(--text-muted); }
+  .report-change { font-size: 12px; font-weight: 500; }
+  .report-change.up { color: var(--success); }
+  .report-btn { margin-top: 8px; padding: 8px 14px; background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-secondary); font-family: var(--font-mono); font-size: 12px; cursor: pointer; transition: all 0.15s ease; }
+  .report-btn:hover { border-color: var(--border-accent); color: var(--accent); }
+  .services-list { display: flex; flex-direction: column; gap: 14px; }
+  .service-row { display: flex; align-items: center; gap: 16px; }
+  .service-name { width: 140px; font-size: 13px; color: var(--text-primary); flex-shrink: 0; }
+  .service-bar-wrap { flex: 1; }
+  .service-bar { height: 6px; background: var(--bg-hover); border-radius: 4px; overflow: hidden; }
+  .service-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  .service-projects { width: 80px; text-align: right; font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+  .service-revenue { width: 80px; text-align: right; font-size: 13px; color: var(--accent); font-weight: 500; flex-shrink: 0; }
+  @media (max-width: 1024px) { .reports-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .reports-grid { grid-template-columns: 1fr; } }
+</style>
